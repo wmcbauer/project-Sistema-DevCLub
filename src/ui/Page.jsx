@@ -5,6 +5,8 @@ import { CHAPTER_CENTER, CHAPTER_SIDE } from '../three/flightPath'
 import { SUN, PLANETS, BODIES } from '../data/planets'
 import { CONTENT, CHAPTER_TAGS, UPDATES, CAREER } from '../data/content'
 import { PlanetTopicTitle } from './PlanetTopicTitle'
+import { SlotMeta } from './SlotMeta'
+import { CareerBars } from './CareerBars'
 
 const DESTAQUES = CONTENT.aulas.items.filter((i) => i.progress > 0 && i.progress < 100).slice(0, 3)
 const SEMANA = CONTENT.agenda.items.slice(0, 3)
@@ -23,7 +25,9 @@ const CHAPTERS = [
     name: SUN.name,
     subtitle: SUN.subtitle,
     glow: SUN.glow,
-    blurb: `${CAREER.alunos} alunos já transformaram a carreira com o DevClub, com ${CAREER.empregabilidade} de empregabilidade e nota ${CAREER.nota} de avaliação. Salários que vão de ${CAREER.faixas[0].faixa} no início a ${CAREER.faixas[2].faixa} no nível sênior.`,
+    blurb: `Aqui, você é a estrela do nosso sistema. ${CAREER.alunos} alunos já transformaram a carreira com o DevClub, com ${CAREER.empregabilidade} de empregabilidade e nota ${CAREER.nota} de avaliação — uma das escolas mais reconhecidas em transição de carreira para tecnologia no Brasil.`,
+    tags: CHAPTER_TAGS.sol,
+    bars: CAREER.faixas,
   },
   ...PLANETS.map((p) => ({
     id: p.id,
@@ -54,9 +58,10 @@ function useFlythrough() {
       const p = Math.min(1, Math.max(0, window.scrollY / span))
       flight.travel = p
 
-      // Os rótulos somem cedo: durante o mergulho eles ficariam gigantes e
-      // passando raspando pela câmera.
-      document.documentElement.style.setProperty('--scene-fade', String(1 - Math.min(1, p / 0.25)))
+      // A instrução de scroll some bem cedo — antes mesmo da janela do
+      // capítulo do Sol começar (~0,093), pra nunca sobrepor o texto da
+      // Carreira quando ele entra em cena.
+      document.documentElement.style.setProperty('--scene-fade', String(1 - Math.min(1, p / 0.07)))
       // Escurecimento leve no fim. O painel é translúcido e o universo
       // precisa continuar aparecendo — o contraste do texto vem do véu do
       // próprio painel, não de apagar a cena.
@@ -142,6 +147,7 @@ export function Page() {
                   ))}
                 </div>
               )}
+              {c.bars && <CareerBars faixas={c.bars} />}
             </div>
           ))}
         </div>
@@ -178,7 +184,7 @@ export function Page() {
             {SEMANA.map((item) => (
               <li key={item.title}>
                 <button onClick={() => scrollToChapter('agenda')}>
-                  <span className="rows__when">{item.meta}</span>
+                  <SlotMeta className="rows__when">{item.meta}</SlotMeta>
                   <span className="rows__text">
                     <strong>{item.title}</strong>
                     <span className="rows__desc">{item.desc}</span>
@@ -200,7 +206,7 @@ export function Page() {
           <div className="cards">
             {DESTAQUES.map((item) => (
               <button key={item.title} className="card" onClick={() => scrollToChapter('aulas')}>
-                <span className="card__meta">{item.meta}</span>
+                <SlotMeta className="card__meta">{item.meta}</SlotMeta>
                 <strong>{item.title}</strong>
                 <p>{item.desc}</p>
                 <div className="card__progress">
@@ -224,7 +230,7 @@ export function Page() {
           <div className="cards">
             {VAGAS.map((item) => (
               <button key={item.title} className="card card--vagas" onClick={() => scrollToChapter('vagas')}>
-                <span className="card__meta">{item.meta}</span>
+                <SlotMeta className="card__meta">{item.meta}</SlotMeta>
                 <strong>{item.title}</strong>
                 <p>{item.desc}</p>
               </button>

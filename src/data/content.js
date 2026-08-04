@@ -66,6 +66,7 @@ export const CONTENT = {
 // (tipo "Sports · Brand activation · 3D"). O texto principal do cartão vem do
 // `intro` que já existe em CONTENT — não duplica.
 export const CHAPTER_TAGS = {
+  sol: ['Nubank', 'iFood', 'Mercado Livre'],
   aulas: ['Front-end', 'Back-end', 'Mobile'],
   agenda: ['Aulas ao vivo', 'Mentorias', 'Desafios'],
   comunidade: ['Discord', 'Duplas de estudo', 'Feedback'],

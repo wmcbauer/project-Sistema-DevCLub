@@ -21,6 +21,10 @@ export const flight = {
   // Quanto cada planeta está "em cena" no momento (0–1), por id. Alimenta o
   // realce do próprio planeta em sincronia com o cartão flutuante dele.
   chapterOpacity: {},
+  // Incrementado a cada "aproximação" disparada (ver pulseApproach) — o
+  // CameraRig compara com o último valor visto pra saber quando empurrar a
+  // câmera pra trás e deixar o lerp de sempre trazê-la de volta devagar.
+  approachToken: 0,
 }
 
 // Passo de simulação único. Sem o teto, um frame longo (aba em segundo plano,
@@ -47,4 +51,11 @@ export function pulseWarp(strength = 1, hold = 460) {
   pulseTimer = setTimeout(() => {
     flight.warpTarget = 0
   }, hold)
+}
+
+// Câmera na visão geral: some pra bem longe e volta devagar. Usado quando o
+// sistema aparece depois da abertura do cubo — sem isso a câmera já teria
+// convergido na posição de repouso muito antes da tela escurecer.
+export function pulseApproach() {
+  flight.approachToken += 1
 }

@@ -19,6 +19,8 @@ export function CameraRig() {
   const rightVec = useRef(new THREE.Vector3())
   const sideFocus = useRef(new THREE.Vector3())
   const dirToFocus = useRef(new THREE.Vector3())
+  const lastApproachToken = useRef(flight.approachToken)
+  const approachAge = useRef(999)
 
   useFrame((state, delta) => {
     const dt = step(delta)
@@ -98,9 +100,27 @@ export function CameraRig() {
         Math.cos(idleAzimuth) * OVERVIEW_R
       )
       desiredLook.current.set(0, 0.5, 0)
+
+      if (lastApproachToken.current !== flight.approachToken) {
+        lastApproachToken.current = flight.approachToken
+        approachAge.current = 0
+        // Empurra a câmera bem pra trás nesse exato frame — o lerp normal,
+        // logo abaixo, é que traz ela de volta, devagar de propósito.
+        camera.position.set(
+          desiredPos.current.x * 2.6,
+          desiredPos.current.y + 55,
+          desiredPos.current.z * 2.6
+        )
+      } else {
+        approachAge.current += dt
+      }
     }
 
-    const lambda = 1.25 + flight.warp * 5.5 + (travel > 0.001 ? 4.5 : 0)
+    // Janela dedicada e mais lenta logo depois de um pulseApproach — sem
+    // isso o warp (que também acelera o lerp) deixaria a volta rápida
+    // demais pra ler como uma aproximação.
+    const approaching = approachAge.current < 2.4
+    const lambda = approaching ? 0.85 : 1.25 + flight.warp * 5.5 + (travel > 0.001 ? 4.5 : 0)
     const alpha = 1 - Math.exp(-lambda * dt)
     camera.position.lerp(desiredPos.current, alpha)
     look.current.lerp(desiredLook.current, alpha)
