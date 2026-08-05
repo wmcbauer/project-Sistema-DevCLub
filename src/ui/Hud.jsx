@@ -1,4 +1,5 @@
 import { useApp } from '../store'
+import { CONTACT } from '../data/content'
 
 export function Hud() {
   const phase = useApp((s) => s.phase)
@@ -11,8 +12,13 @@ export function Hud() {
   return (
     <div className="hud">
       <div className="brand">
-        <img src="/logo-devclub.png" alt="" />
-        <strong>Sistema DevClub</strong>
+        <div className="brand__top">
+          <img src="/logo-devclub.png" alt="" />
+          <strong>Sistema DevClub</strong>
+        </div>
+        <a className="brand__cta" href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
+          Matricule-se já
+        </a>
       </div>
 
       <div className="scroll-cue">

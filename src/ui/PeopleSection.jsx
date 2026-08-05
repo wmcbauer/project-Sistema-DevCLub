@@ -37,6 +37,7 @@ export function PeopleSection({ title, hint, intro, people, first = false, revea
             zoomWidth={width}
           >
             <div className="person-card">
+              {p.image && <img className="person-card__photo" src={p.image} alt={p.name} />}
               {p.rating && (
                 <span className="person-card__stars" aria-hidden="true">
                   {'★'.repeat(p.rating)}

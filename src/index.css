@@ -370,21 +370,49 @@ canvas {
   position: absolute;
   top: 22px;
   left: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.brand__top {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 8px 18px 8px 10px;
 }
 
-.brand img {
+.brand__top img {
   width: 40px;
   height: 40px;
   border-radius: 10px;
 }
 
-.brand strong {
+.brand__top strong {
   font-size: 15px;
   letter-spacing: 0.02em;
+}
+
+/* Transparente com texto cinza (--muted, a mesma família usada nos tópicos
+   dos capítulos e nos cartões de pessoas) — só a borda marca o contorno do
+   botão, no molde do .btn-outline do card de contato. */
+.brand__cta {
+  display: block;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.brand__cta:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+  transform: translateY(-1px);
 }
 
 /* Instrução de entrada: some sozinha nos primeiros 25% da travessia (mesma
@@ -595,6 +623,19 @@ canvas {
   border-radius: 18px;
   background: rgba(18, 24, 42, 0.32);
   border: 1px solid var(--line);
+}
+
+/* Foto opcional (só o card do Rodolfo Mori usa, por ora) — retrato no topo
+   do card, não avatar redondo: a foto é de corpo inteiro, um círculo
+   cortaria o rosto de um jeito estranho. object-position no topo prioriza
+   o rosto quando a altura fixa corta o resto da imagem. */
+.person-card__photo {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 12px;
+  margin-bottom: 4px;
 }
 
 .person-card__stars {

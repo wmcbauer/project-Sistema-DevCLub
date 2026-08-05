@@ -52,10 +52,11 @@ export const ABOUT = {
   ],
 }
 
-// Time por trás das aulas. O site só divulga um nome próprio (Rodolfo Mori,
-// fundador) — o resto vem dos papéis reais mencionados no próprio site
-// (mentoria de carreira, plantão de dúvidas diário, formações técnicas),
-// sem inventar identidades específicas pra quem não é nomeado publicamente.
+// Time por trás das aulas. O site do DevClub só divulga um nome próprio no
+// rodapé (Rodolfo Mori, fundador) — os nomes e fotos de Guilherme Soares e
+// Juliana Nunes foram fornecidos à parte pra este projeto; o papel de cada
+// um segue o que o site já descreve (formações técnicas, mentoria de
+// carreira). Plantão de dúvidas continua sem nome/foto próprios.
 export const TUTORS = {
   intro:
     'Por trás de cada aula tem gente de verdade: um time dedicado a ensinar, tirar dúvida e acompanhar sua evolução de perto — do primeiro "Hello World" até a contratação.',
@@ -64,16 +65,19 @@ export const TUTORS = {
       name: 'Rodolfo Mori',
       role: 'Fundador do DevClub',
       text: 'Criou o DevClub para formar programadores prontos pro mercado, do zero ao nível profissional, com uma metodologia prática e direto ao ponto.',
+      image: '/rodolfo-mori.png',
     },
     {
-      name: 'Instrutores de trilha',
+      name: 'Guilherme Soares',
       role: 'Front-end, Back-end, Mobile e IA',
-      text: 'Conduzem as formações técnicas com aulas objetivas e projetos reais, sempre atualizados com o que o mercado mais exige.',
+      text: 'Conduz as formações técnicas com aulas objetivas e projetos reais, sempre atualizados com o que o mercado mais exige.',
+      image: '/guilherme-soares.png',
     },
     {
-      name: 'Mentoria de carreira',
+      name: 'Juliana Nunes',
       role: 'Currículo, LinkedIn e posicionamento',
       text: 'Ajuda a se posicionar como dev júnior, revisar currículo e se preparar pra entrevista — transformando aprendizado em contratação.',
+      image: '/juliana-nunes.png',
     },
     {
       name: 'Plantão de dúvidas',
