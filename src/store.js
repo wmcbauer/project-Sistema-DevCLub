@@ -14,7 +14,7 @@ import { pulseWarp, pulseApproach } from './flight'
 // no momento da quebra — lá ela ficaria escondida atrás da tela escurecendo
 // e já teria sumido bem antes do clarão revelar qualquer coisa.
 export const useApp = create((set, get) => ({
-  phase: 'system', // DEBUG TEMPORÁRIO — reverter para 'intro'
+  phase: 'intro',
 
   enter: () => {
     if (get().phase !== 'intro') return
