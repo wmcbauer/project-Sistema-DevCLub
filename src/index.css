@@ -453,35 +453,19 @@ canvas {
   }
 }
 
-.ghost-btn {
-  padding: 9px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--glass);
-  backdrop-filter: blur(12px);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
-}
-
-.ghost-btn:hover {
-  color: var(--ink);
-  border-color: var(--glow, var(--green));
-}
-
-.top-left {
-  position: absolute;
-  top: 26px;
-  left: 28px;
-}
-
 /* ---------- página rolável do menu principal ---------- */
 
+/* Sem pointer-events aqui — do contrário esta própria caixa (que cobre a
+   mesma área que .page__hero/.chapters, só que sem pointer-events:none
+   próprio) vira o alvo do clique assim que o navegador pula os filhos
+   pointer-events:none, antes de alcançar o canvas por trás. É o mesmo bug
+   do "cliquei no ícone do planeta e não abriu nada", só que a causa
+   verdadeira era aqui, não no botão. .page__body reabre pointer-events
+   pro conteúdo de baixo (mesmo padrão de .hud / .hud > *). */
 .page {
   position: relative;
   z-index: 10;
+  pointer-events: none;
 }
 
 /* Vazio de propósito: é o recorte por onde se vê o sistema solar. Sem
@@ -496,6 +480,7 @@ canvas {
 }
 
 .page__body {
+  pointer-events: auto;
   /* Puxa o início do painel pra cima, pra ele começar a entrar em cena
      assim que o texto de Suporte (o último capítulo, centrado em ~0,857 da
      travessia) termina de sumir — em vez de esperar a rolagem inteira dos
@@ -1089,11 +1074,10 @@ canvas {
   color: var(--muted);
 }
 
-/* Barras de faixa salarial do capítulo Carreira: mesma linguagem visual das
-   barrinhas de progresso do painel (.card__track) — trilho translúcido,
-   preenchimento na cor verde padrão da marca — só que maiores, com o valor
-   escrito dentro. Sobem uma vez ao entrar na tela (CareerBars.jsx) e ficam
-   paradas no valor; não voltam a zero se o capítulo sair de foco de novo. */
+/* Barras de faixa salarial do capítulo Carreira: trilho translúcido,
+   preenchimento na cor verde padrão da marca, com o valor escrito dentro.
+   Sobem uma vez ao entrar na tela (CareerBars.jsx) e ficam paradas no
+   valor; não voltam a zero se o capítulo sair de foco de novo. */
 .career-bars {
   display: grid;
   gap: 16px;

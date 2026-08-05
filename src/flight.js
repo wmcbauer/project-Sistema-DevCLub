@@ -6,7 +6,6 @@ export const flight = {
   warp: 0,
   warpTarget: 0,
   timeScale: 1,
-  timeScaleTarget: 1,
   // 0 = cena limpa, 1 = cena apagada. Vem da rolagem da página do menu.
   dim: 0,
   // 0 = parado na visão geral, 1 = já atravessou o sistema. Também da rolagem.

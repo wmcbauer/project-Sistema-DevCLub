@@ -3,9 +3,6 @@ export const SUN = {
   name: 'Carreira',
   subtitle: 'Estrela da transformação',
   radius: 3.4,
-  base: '#ffd23f',
-  dark: '#f0a01b',
-  light: '#fff6b0',
   glow: '#ffb52e',
   corona: '#ff7a1e',
   // Referência: laranja dominante, núcleo branco-quente e borda acesa — nada de
@@ -39,9 +36,6 @@ export const PLANETS = [
     offset: 0.4,
     tilt: 0.05,
     spin: 0.14,
-    base: '#3ddc57',
-    dark: '#1f8f3a',
-    light: '#a7f7bd',
     glow: '#5cff8a',
     // Referência: mundo dourado sem atmosfera — superfície pitada em ocre com
     // uma cratera de raios. Corpo airless, então a borda quase não acende.
@@ -76,9 +70,6 @@ export const PLANETS = [
     offset: 2.1,
     tilt: -0.09,
     spin: 0.2,
-    base: '#ff9f2e',
-    dark: '#cf6414',
-    light: '#ffdca0',
     glow: '#ffb457',
     // Referência: Marte — ferrugem, manchas escuras e o cânion cortando o
     // equador. O "spot" aqui é o cânion: elipse fina, comprida e rebaixada.
@@ -121,9 +112,6 @@ export const PLANETS = [
     offset: 4.0,
     tilt: 0.13,
     spin: 0.1,
-    base: '#3aa0ff',
-    dark: '#1d5fbe',
-    light: '#a9dcff',
     glow: '#6fc4ff',
     // Referência: Terra — oceano quase preto, continentes em caqui e oliva,
     // e o crescente azul fino da atmosfera na borda iluminada.
@@ -153,9 +141,6 @@ export const PLANETS = [
     offset: 5.6,
     tilt: -0.16,
     spin: 0.12,
-    base: '#a45cff',
-    dark: '#6524c9',
-    light: '#e0c2ff',
     glow: '#c58bff',
     // Referência: Saturno — faixas finas e macias em rosa-creme, vórtice no
     // polo e os anéis dominando a cena. O tom puxa o roxo da seção para o
@@ -195,9 +180,6 @@ export const PLANETS = [
     offset: 1.2,
     tilt: 0.2,
     spin: 0.16,
-    base: '#ff5f57',
-    dark: '#b32f2c',
-    light: '#ffb9a4',
     glow: '#ff8a6f',
     // Referência: gigante de gelo — azul-petróleo profundo, faixas quebradas
     // por nuvens em filetes claros e um anel fino quase de perfil.
@@ -228,9 +210,3 @@ export const PLANETS = [
 ]
 
 export const BODIES = [SUN, ...PLANETS]
-
-export const ORDER = BODIES.map((b) => b.id)
-
-export function getBody(id) {
-  return BODIES.find((b) => b.id === id)
-}
