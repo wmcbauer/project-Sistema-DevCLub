@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { ringTexture } from './textures'
 import { makePlanetMaterial } from './planetMaterial'
 import { flight, step, worldPositions } from '../flight'
+import { PlanetIcons } from './PlanetIcons'
 
 function Rings({ cfg }) {
   const geometry = useMemo(() => {
@@ -154,6 +155,7 @@ export function Planet({ cfg }) {
         {cfg.moons?.map((spec, i) => (
           <Moon key={i} spec={spec} />
         ))}
+        {cfg.icons && <PlanetIcons keys={cfg.icons} radius={cfg.radius} chapterId={cfg.id} />}
       </group>
     </group>
   )

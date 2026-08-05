@@ -2,15 +2,12 @@ import { useEffect, useRef } from 'react'
 import { flight } from '../flight'
 import { initSmoothScroll, smoothScrollTo } from '../smoothScroll'
 import { CHAPTER_CENTER, CHAPTER_SIDE } from '../three/flightPath'
-import { SUN, PLANETS, BODIES } from '../data/planets'
-import { CONTENT, CHAPTER_TAGS, UPDATES, CAREER } from '../data/content'
-import { PlanetTopicTitle } from './PlanetTopicTitle'
-import { SlotMeta } from './SlotMeta'
+import { SUN, PLANETS } from '../data/planets'
+import { CONTENT, ABOUT, TUTORS, CAREER } from '../data/content'
 import { CareerBars } from './CareerBars'
-
-const DESTAQUES = CONTENT.aulas.items.filter((i) => i.progress > 0 && i.progress < 100).slice(0, 3)
-const SEMANA = CONTENT.agenda.items.slice(0, 3)
-const VAGAS = CONTENT.vagas.items.slice(0, 3)
+import { PeopleSection } from './PeopleSection'
+import { ZoomTransition, zoomZoneFor } from './ZoomTransition'
+import { ContactSection } from './ContactSection'
 
 // Largura da janela de cada capítulo, em fração da travessia (0–1). O Sol fica
 // espremido entre a visão geral (t=0) e Aulas (t=1/6): uma janela do mesmo
@@ -26,7 +23,6 @@ const CHAPTERS = [
     subtitle: SUN.subtitle,
     glow: SUN.glow,
     blurb: `Aqui, você é a estrela do nosso sistema. ${CAREER.alunos} alunos já transformaram a carreira com o DevClub, com ${CAREER.empregabilidade} de empregabilidade e nota ${CAREER.nota} de avaliação — uma das escolas mais reconhecidas em transição de carreira para tecnologia no Brasil.`,
-    tags: CHAPTER_TAGS.sol,
     bars: CAREER.faixas,
   },
   ...PLANETS.map((p) => ({
@@ -35,7 +31,6 @@ const CHAPTERS = [
     subtitle: p.subtitle,
     glow: p.glow,
     blurb: CONTENT[p.id].intro,
-    tags: CHAPTER_TAGS[p.id],
   })),
 ]
 
@@ -114,6 +109,15 @@ function useFlythrough() {
   return { heroRef, scrollToChapter }
 }
 
+// zoomZoneFor devolve {entryStart, exitStart, halfZone} — as telas 2 e 3
+// só precisam de onde a própria entrada lateral começa (entryStart) e
+// quanto de rolagem ela tem pra distribuir as peças (halfZone), daí o mapa
+// pros nomes que PeopleSection/ContactSection esperam (zoomFrom/zoomSpan).
+function zoomProps(index, total) {
+  const { entryStart, halfZone } = zoomZoneFor(index, total)
+  return { zoomFrom: entryStart, zoomSpan: halfZone }
+}
+
 export function Page() {
   const { heroRef, scrollToChapter } = useFlythrough()
 
@@ -138,15 +142,6 @@ export function Page() {
               <span className="chapter__kicker">{c.subtitle}</span>
               <h2>{c.name}</h2>
               <p>{c.blurb}</p>
-              {c.tags && (
-                <div className="chapter__tags">
-                  {c.tags.map((t) => (
-                    <PlanetTopicTitle key={t} chapterId={c.id} color={c.glow} side={CHAPTER_SIDE[c.id]}>
-                      {t}
-                    </PlanetTopicTitle>
-                  ))}
-                </div>
-              )}
               {c.bars && <CareerBars faixas={c.bars} />}
             </div>
           ))}
@@ -154,110 +149,38 @@ export function Page() {
       </div>
 
       <div className="page__body" id="conteudo">
-        <section className="block block--first">
-          <header className="block__head">
-            <h2>Atualizações do sistema</h2>
-            <span className="block__hint">o que mudou nas últimas semanas</span>
-          </header>
-          <ul className="changelog">
-            {UPDATES.map((u) => (
-              <li key={u.title}>
-                <span className="changelog__date">{u.date}</span>
-                <span className="changelog__body">
-                  <strong>{u.title}</strong>
-                  <span className="changelog__desc">{u.desc}</span>
-                </span>
-                <span className={`tag tag--${u.tone}`}>{u.tag}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="block">
-          <header className="block__head">
-            <h2>Próximos eventos</h2>
-            <button className="link-btn" onClick={() => scrollToChapter('agenda')}>
-              Reviver Agenda →
-            </button>
-          </header>
-          <ul className="rows">
-            {SEMANA.map((item) => (
-              <li key={item.title}>
-                <button onClick={() => scrollToChapter('agenda')}>
-                  <SlotMeta className="rows__when">{item.meta}</SlotMeta>
-                  <span className="rows__text">
-                    <strong>{item.title}</strong>
-                    <span className="rows__desc">{item.desc}</span>
-                  </span>
-                  {item.tag && <span className="tag tag--agenda">{item.tag}</span>}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="block">
-          <header className="block__head">
-            <h2>Continue de onde parou</h2>
-            <button className="link-btn" onClick={() => scrollToChapter('aulas')}>
-              Reviver Aulas →
-            </button>
-          </header>
-          <div className="cards">
-            {DESTAQUES.map((item) => (
-              <button key={item.title} className="card" onClick={() => scrollToChapter('aulas')}>
-                <SlotMeta className="card__meta">{item.meta}</SlotMeta>
-                <strong>{item.title}</strong>
-                <p>{item.desc}</p>
-                <div className="card__progress">
-                  <div className="card__track">
-                    <div style={{ width: `${item.progress}%` }} />
-                  </div>
-                  <span>{item.progress}%</span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="block">
-          <header className="block__head">
-            <h2>Vagas em destaque</h2>
-            <button className="link-btn" onClick={() => scrollToChapter('vagas')}>
-              Reviver Vagas →
-            </button>
-          </header>
-          <div className="cards">
-            {VAGAS.map((item) => (
-              <button key={item.title} className="card card--vagas" onClick={() => scrollToChapter('vagas')}>
-                <SlotMeta className="card__meta">{item.meta}</SlotMeta>
-                <strong>{item.title}</strong>
-                <p>{item.desc}</p>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="block">
-          <header className="block__head">
-            <h2>Destinos</h2>
-            <span className="block__hint">role até o capítulo direto daqui</span>
-          </header>
-          <div className="destinos">
-            {BODIES.map((b) => (
-              <button
-                key={b.id}
-                className="destino"
-                style={{ '--glow': b.glow }}
-                onClick={() => scrollToChapter(b.id)}
-              >
-                <span className="destino__dot" />
-                <strong>{b.name}</strong>
-                <span>{b.subtitle}</span>
-              </button>
-            ))}
-          </div>
-        </section>
+        <ZoomTransition
+          screens={[
+            {
+              key: 'sobre',
+              content: (
+                <PeopleSection
+                  title="Sobre nós"
+                  hint="quem já passou pelo DevClub"
+                  intro={ABOUT.intro}
+                  people={ABOUT.testimonials}
+                  first
+                />
+              ),
+            },
+            {
+              key: 'tutores',
+              content: (
+                <PeopleSection
+                  title="Nossos tutores"
+                  hint="quem te acompanha na jornada"
+                  intro={TUTORS.intro}
+                  people={TUTORS.people}
+                  {...zoomProps(1, 3)}
+                />
+              ),
+            },
+            {
+              key: 'contato',
+              content: <ContactSection {...zoomProps(2, 3)} />,
+            },
+          ]}
+        />
 
         <footer className="page__footer">
           <span>Sistema DevClub · projeto de estudo</span>

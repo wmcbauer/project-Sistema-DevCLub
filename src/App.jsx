@@ -4,6 +4,7 @@ import { Scene } from './three/Scene'
 import { Intro } from './ui/Intro'
 import { Hud } from './ui/Hud'
 import { Page } from './ui/Page'
+import { TechModal } from './ui/TechModal'
 import { useApp } from './store'
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
 
       <Hud />
       <Intro />
+      <TechModal />
     </div>
   )
 }

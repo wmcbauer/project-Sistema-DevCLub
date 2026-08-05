@@ -12,16 +12,17 @@ export const CONTENT = {
       { title: 'Pós-graduação FullStack', meta: 'Certificado MEC', desc: 'Aprofundamento acadêmico para quem já atua na área.', progress: 0 },
     ],
   },
-  agenda: {
+  tecnologias: {
     intro:
-      'Aulas ao vivo, mentorias de carreira e desafios semanais — o calendário que mantém sua evolução em movimento. Suporte vitalício e plantão de dúvidas todos os dias, pra você nunca travar sozinho no código.',
-    label: 'Próximos eventos',
+      'O arsenal que você domina na jornada DevClub: React.js e TypeScript no front-end, Node.js no back-end, React Native no mobile e JavaScript ES6+ como base de tudo. Conteúdo sempre atualizado com o que o mercado mais exige — e o MBA em Inteligência Artificial pra quem quer ir além.',
+    label: 'Tecnologias',
     items: [
-      { title: 'Live: Code Review ao vivo', meta: 'Terça · 20h00', desc: 'Traga seu projeto e receba review em tempo real.', tag: 'Ao vivo' },
-      { title: 'Mentoria de Carreira', meta: 'Quinta · 19h30', desc: 'Currículo, LinkedIn e como se posicionar como dev júnior.', tag: 'Mentoria' },
-      { title: 'Desafio Semanal #42', meta: 'Sexta · 09h00', desc: 'Um problema novo de algoritmos, entrega até domingo.', tag: 'Desafio' },
-      { title: 'Hackathon DevClub', meta: '14 a 16 de agosto', desc: '48 horas construindo em equipe. Inscrições abertas.', tag: 'Evento' },
-      { title: 'Plantão de Dúvidas', meta: 'Todo dia · 18h00', desc: 'Sala aberta com instrutores para destravar seu código.', tag: 'Aberto' },
+      { title: 'React.js', meta: 'Front-end', desc: 'Interfaces modernas e componentizadas para aplicações web performáticas.', tag: 'Front-end' },
+      { title: 'Node.js', meta: 'Back-end', desc: 'APIs robustas e escaláveis para produtos de alto tráfego.', tag: 'Back-end' },
+      { title: 'JavaScript ES6+', meta: 'Fundamento', desc: 'A linguagem que sustenta toda a jornada, do zero ao avançado.', tag: 'Base' },
+      { title: 'TypeScript', meta: 'Tipagem estática', desc: 'Projetos que crescem sem quebrar em produção.', tag: 'Tipagem' },
+      { title: 'React Native', meta: 'Mobile', desc: 'Apps nativos para iOS e Android com uma base de código só.', tag: 'Mobile' },
+      { title: 'Inteligência Artificial', meta: 'MBA reconhecido pelo MEC', desc: 'Certificação internacional com foco em estratégia e aplicação prática.', tag: 'IA' },
     ],
   },
   comunidade: {
@@ -62,50 +63,65 @@ export const CONTENT = {
   },
 }
 
-// Tags curtas por seção, no formato dos chips de categoria de um portfólio
-// (tipo "Sports · Brand activation · 3D"). O texto principal do cartão vem do
-// `intro` que já existe em CONTENT — não duplica.
-export const CHAPTER_TAGS = {
-  sol: ['Nubank', 'iFood', 'Mercado Livre'],
-  aulas: ['Front-end', 'Back-end', 'Mobile'],
-  agenda: ['Aulas ao vivo', 'Mentorias', 'Desafios'],
-  comunidade: ['Discord', 'Duplas de estudo', 'Feedback'],
-  vagas: ['Júnior', 'Pleno', 'Sênior'],
-  suporte: ['FAQ', 'Garantia', 'Pagamento'],
+// Sobre a escola + depoimentos — texto e as três avaliações vêm do site real
+// (devclub.com.br): "O DevClub é uma escola de tecnologia focada em formar
+// programadores prontos para o mercado" e a seção de depoimentos com Ana
+// Silva, Carlos Oliveira e Marina Santos, nota 5.0 cada uma.
+export const ABOUT = {
+  intro:
+    'O DevClub é uma escola de tecnologia focada em formar programadores prontos para o mercado — do zero ao nível profissional. Fundado por Rodolfo Mori, hoje reúne mais de 25 mil alunos no Brasil e no mundo, com metodologia prática e reconhecimento como uma das escolas nº1 em transição de carreira para tecnologia no país.',
+  testimonials: [
+    {
+      name: 'Ana Silva',
+      role: 'Desenvolvedora Full Stack @ Tech Corp',
+      rating: 5,
+      text: 'O DevClub mudou minha vida! Em menos de 6 meses consegui minha primeira vaga como desenvolvedora. A metodologia prática e o suporte dos mentores fazem toda a diferença.',
+    },
+    {
+      name: 'Carlos Oliveira',
+      role: 'Front-end Developer @ StartupXYZ',
+      rating: 5,
+      text: 'As aulas ao vivo e os projetos práticos me prepararam para o mercado real. Hoje trabalho com React e Next.js graças ao conhecimento adquirido no DevClub.',
+    },
+    {
+      name: 'Marina Santos',
+      role: 'Back-end Engineer @ Big Tech',
+      rating: 5,
+      text: 'A comunidade do DevClub é incrível! Além do conhecimento técnico, fiz networking valioso que me ajudou a conseguir oportunidades incríveis na minha carreira.',
+    },
+  ],
 }
 
-// `tone` já vem resolvido em vez de derivar da label: gerar slug de "Correção"
-// exigiria tirar acento, e a cor da etiqueta não deveria depender do texto.
-export const UPDATES = [
-  {
-    date: '28 jul',
-    tag: 'Novidade',
-    tone: 'novidade',
-    title: 'Módulo de TypeScript no ar',
-    desc: '14 aulas cobrindo tipos, generics e integração com React.',
-  },
-  {
-    date: '21 jul',
-    tag: 'Melhoria',
-    tone: 'melhoria',
-    title: 'Player com marcação de trechos',
-    desc: 'Dá para salvar pontos da aula e voltar neles pela barra lateral.',
-  },
-  {
-    date: '15 jul',
-    tag: 'Novidade',
-    tone: 'novidade',
-    title: 'Certificados por módulo',
-    desc: 'Cada trilha concluída emite o seu, sem esperar o curso inteiro.',
-  },
-  {
-    date: '09 jul',
-    tag: 'Correção',
-    tone: 'correcao',
-    title: 'Progresso não salvava no Safari',
-    desc: 'Aulas assistidas voltavam a aparecer como pendentes. Resolvido.',
-  },
-]
+// Time por trás das aulas. O site só divulga um nome próprio (Rodolfo Mori,
+// fundador) — o resto vem dos papéis reais mencionados no próprio site
+// (mentoria de carreira, plantão de dúvidas diário, formações técnicas),
+// sem inventar identidades específicas pra quem não é nomeado publicamente.
+export const TUTORS = {
+  intro:
+    'Por trás de cada aula tem gente de verdade: um time dedicado a ensinar, tirar dúvida e acompanhar sua evolução de perto — do primeiro "Hello World" até a contratação.',
+  people: [
+    {
+      name: 'Rodolfo Mori',
+      role: 'Fundador do DevClub',
+      text: 'Criou o DevClub para formar programadores prontos pro mercado, do zero ao nível profissional, com uma metodologia prática e direto ao ponto.',
+    },
+    {
+      name: 'Instrutores de trilha',
+      role: 'Front-end, Back-end, Mobile e IA',
+      text: 'Conduzem as formações técnicas com aulas objetivas e projetos reais, sempre atualizados com o que o mercado mais exige.',
+    },
+    {
+      name: 'Mentoria de carreira',
+      role: 'Currículo, LinkedIn e posicionamento',
+      text: 'Ajuda a se posicionar como dev júnior, revisar currículo e se preparar pra entrevista — transformando aprendizado em contratação.',
+    },
+    {
+      name: 'Plantão de dúvidas',
+      role: 'Suporte todo santo dia',
+      text: 'Sala aberta com instrutores prontos pra destravar seu código, todos os dias — ninguém fica travado sozinho.',
+    },
+  ],
+}
 
 // Números públicos do DevClub (devclub.com.br): empregabilidade e faixas
 // salariais que sustentam o discurso de "transformação de carreira" do
@@ -118,5 +134,21 @@ export const CAREER = {
     { nivel: 'Júnior', faixa: 'R$ 4k – R$ 6k' },
     { nivel: 'Pleno', faixa: 'R$ 8k – R$ 12k' },
     { nivel: 'Sênior', faixa: '+ R$ 12k' },
+  ],
+}
+
+// Rodapé e contato — links reais do site (devclub.com.br): e-mail,
+// WhatsApp e as redes sociais divulgadas no rodapé (Instagram, LinkedIn,
+// YouTube, Discord).
+export const CONTACT = {
+  nav: ['Como funciona', 'DevClub', 'Vantagens', 'FAQ', 'Contato'],
+  email: 'contato@devclub.com.br',
+  whatsapp: 'https://api.whatsapp.com/send/?phone=5516990482444&text=quero%20me%20matricular&type=phone_number&app_absent=0',
+  socials: [
+    { name: 'instagram', href: 'https://www.instagram.com/devabordo' },
+    { name: 'linkedin', href: 'https://www.linkedin.com/school/devclub-com-br' },
+    { name: 'youtube', href: 'https://www.youtube.com/@DevClub-RodolfoMori' },
+    { name: 'discord', href: 'https://discord.gg/devclub' },
+    { name: 'whatsapp', href: 'https://api.whatsapp.com/send/?phone=5516990482444&text=quero%20me%20matricular&type=phone_number&app_absent=0' },
   ],
 }

@@ -374,10 +374,6 @@ canvas {
   align-items: center;
   gap: 12px;
   padding: 8px 18px 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--glass);
-  backdrop-filter: blur(12px);
 }
 
 .brand img {
@@ -386,20 +382,9 @@ canvas {
   border-radius: 10px;
 }
 
-.brand div {
-  display: grid;
-}
-
 .brand strong {
   font-size: 15px;
   letter-spacing: 0.02em;
-}
-
-.brand span {
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 /* Instrução de entrada: some sozinha nos primeiros 25% da travessia (mesma
@@ -492,17 +477,6 @@ canvas {
   left: 28px;
 }
 
-.tag {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #05121a;
-  background: var(--glow);
-}
-
 /* ---------- página rolável do menu principal ---------- */
 
 .page {
@@ -522,6 +496,13 @@ canvas {
 }
 
 .page__body {
+  /* Puxa o início do painel pra cima, pra ele começar a entrar em cena
+     assim que o texto de Suporte (o último capítulo, centrado em ~0,857 da
+     travessia) termina de sumir — em vez de esperar a rolagem inteira dos
+     680vh do herói terminar. Não muda `hero.offsetHeight` (a margem negativa
+     é da PRÓXIMA caixa, não da altura do herói), então o ritmo dos capítulos
+     no scroll continua o mesmo; só a página do menu aparece mais cedo. */
+  margin-top: -40vh;
   padding-bottom: 40px;
   /* Translúcido: o universo continua visível atrás do painel. O véu escuro
      existe só para o texto ter contraste — não para tapar a cena. */
@@ -534,7 +515,10 @@ canvas {
   );
 }
 
-.page__body > * {
+/* :not(.zoom-stage) porque o palco de zoom precisa da largura total da
+   viewport pra travar (sticky) certo — o recorte central é aplicado por
+   dentro dele, em .zoom-stage__layer, senão o padding duplicaria. */
+.page__body > *:not(.zoom-stage) {
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 32px;
@@ -548,55 +532,6 @@ canvas {
    por cima da cena e o degradê do painel só fecha por volta dos 190px. */
 .block--first {
   padding-top: 96px;
-}
-
-.changelog {
-  display: grid;
-  gap: 8px;
-  list-style: none;
-}
-
-.changelog li {
-  display: grid;
-  grid-template-columns: 88px 1fr auto;
-  align-items: center;
-  gap: 18px;
-  padding: 16px 20px;
-  border-radius: 14px;
-}
-
-.changelog__date {
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.changelog__body strong {
-  font-size: 15px;
-}
-
-.changelog__desc {
-  display: block;
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.changelog .tag {
-  justify-self: end;
-}
-
-.tag--novidade {
-  background: var(--green);
-}
-
-.tag--melhoria {
-  background: #6fc4ff;
-}
-
-.tag--correcao {
-  background: #ffb457;
 }
 
 .block__head {
@@ -632,211 +567,342 @@ canvas {
   opacity: 0.7;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
+/* ---------- sobre nós / tutores (PeopleSection.jsx) ---------- */
+
+/* Seção maior que o resto do painel — cabeçalho, texto e cartões todos numa
+   escala acima do padrão de .block. Compartilhada por "Sobre nós" e "Nossos
+   tutores": mesma classe, mesmo formato, só o conteúdo muda entre as duas. */
+.block--about .block__head {
+  margin-bottom: 26px;
+  padding-bottom: 18px;
 }
 
-/* Vidro. Uma regra só para as três caixas da seção — o tratamento é idêntico e
-   copiado três vezes acabaria divergindo no primeiro ajuste. O blur é o que
-   permite o preenchimento ficar claro sem o texto perder legibilidade: o fundo
-   continua aparecendo, mas desfocado. O brilho interno no topo é a quina do
-   vidro pegando luz. */
-.card,
-.rows button,
-.destino,
-.changelog li {
-  background: rgba(18, 24, 42, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
+.block--about .block__head h2 {
+  font-size: 36px;
 }
 
-.card {
-  display: grid;
-  gap: 6px;
-  padding: 20px;
-  text-align: left;
-  border-radius: 16px;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+.block--about .block__hint {
+  font-size: 15px;
 }
 
-.card:hover {
-  border-color: rgba(61, 220, 87, 0.5);
-  background: rgba(30, 38, 62, 0.55);
-  transform: translateY(-3px);
-}
-
-.card--vagas:hover {
-  border-color: rgba(164, 92, 255, 0.55);
-}
-
-.card__meta {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--green);
-}
-
-.card--vagas .card__meta {
-  color: #c58bff;
-}
-
-/* ---------- caça-níquel ---------- */
-
-/* Uma casa de dígito é uma janela de 1em de altura sobre uma fita vertical
-   (0-9 + a cópia final). Em repouso mostra o zero; ativa, sobe a fita 10
-   casas de uma vez só — a distância é sempre a mesma, o dígito de chegada é
-   que muda de fita pra fita. */
-.slot-meta__num {
-  display: inline-flex;
-}
-
-.slot-digit {
-  display: inline-block;
-  overflow: hidden;
-  height: 1em;
-  line-height: 1;
-  vertical-align: top;
-}
-
-.slot-digit__strip {
-  display: flex;
-  flex-direction: column;
-  transform: translateY(0);
-  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.slot-digit__strip span {
-  height: 1em;
-  line-height: 1;
-}
-
-.slot-digit__strip[data-active='true'] {
-  transform: translateY(-10em);
-}
-
-.card strong {
-  font-size: 17px;
-}
-
-.card p {
-  font-size: 13px;
-  line-height: 1.55;
+.about__intro {
+  max-width: 78ch;
+  margin-bottom: 32px;
+  font-size: 19px;
+  line-height: 1.75;
   color: var(--muted);
 }
 
-.card__progress {
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Mesma família de cinza-azulado usada nos tópicos dos capítulos dos
+   planetas (--muted no kicker/subtítulo, --line na borda) — em vez do vidro
+   colorido dos cartões de conteúdo, os cartões de pessoas ficam neutros. */
+.person-card {
+  display: grid;
+  gap: 12px;
+  padding: 30px;
+  text-align: left;
+  border-radius: 18px;
+  background: rgba(18, 24, 42, 0.32);
+  border: 1px solid var(--line);
+}
+
+.person-card__stars {
+  font-size: 17px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+.person-card__text {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.person-card__name {
+  margin-top: 6px;
+  font-size: 18px;
+}
+
+.person-card__role {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Entrada lateral ao rolar (Reveal.jsx): desliza um pouco de dentro da
+   lateral de origem enquanto some o fade — dispara uma vez, na primeira
+   vez que o elemento cruza a viewport. Cada peça da seção (cabeçalho, texto,
+   cada depoimento) alterna o lado de origem, então a entrada varia em vez
+   de vir sempre do mesmo canto. */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 0.9, 0.2, 1);
+}
+
+.reveal--left {
+  transform: translateX(-64px);
+}
+
+.reveal--right {
+  transform: translateX(64px);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ---------- zoom através (ZoomTransition.jsx) ---------- */
+
+/* Palco: um espaçador alto que só existe pra dar distância de rolagem — a
+   altura de verdade vem inline (100vh presos + 200vh por transição), porque
+   depende de quantas telas o palco encadeia. */
+.zoom-stage {
+  position: relative;
+}
+
+/* Trava na tela enquanto o usuário rola pelo palco (sticky, não fixed: sem
+   isso ela desgruda sozinha assim que o palco acaba, sem precisar calcular
+   posição nem observar o scroll pra soltar). */
+.zoom-stage__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Todas as telas ocupam a mesma célula do grid, sobrepostas — só a
+   transform (abaixo) decide qual está por cima visualmente a cada instante.
+   Herda o mesmo recorte central de .page__body > *, já que agora é o palco
+   (não as telas) que é filho direto de .page__body. */
+.zoom-stage__layer {
+  grid-area: 1 / 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 0 32px;
+  will-change: transform, opacity;
+  /* --entry-start/--exit-start/--half-zone vêm inline por tela
+     (zoomZoneFor em ZoomTransition.jsx) — sentinelas fora de [0,1] (-1/2)
+     fazem a primeira tela nunca "entrar" e a última nunca "sair".
+     --e: 0→1 durante a janela de entrada, depois trava em 1 (assentada).
+     --x: 0→1 durante a janela de saída, depois trava em 1 (já foi embora).
+     A escala soma as duas contribuições (nunca ativas ao mesmo tempo, já
+     que a entrada de uma tela termina exatamente onde a saída da anterior
+     começa) — cresce de pequena (entrando) até 1, e continua crescendo além
+     de 1 (saindo). A opacidade só reage à saída: a entrada é responsabilidade
+     de cada peça (.zoom-reveal) — uma opacity de camada por cima delas só
+     apagaria tudo de novo (opacity multiplica com a dos filhos). */
+  --e: clamp(0, calc((var(--zoom-progress, 0) - var(--entry-start, -1)) / var(--half-zone, 0.5)), 1);
+  --x: clamp(0, calc((var(--zoom-progress, 0) - var(--exit-start, 2)) / var(--half-zone, 0.5)), 1);
+  transform: scale(calc(0.32 + var(--e) * 0.68 + var(--x) * 1.8));
+  opacity: calc(1 - var(--x) * 2);
+}
+
+/* Sem o respiro de topo do .block--first normal: aqui o centro vertical já
+   vem do align-items do palco. */
+.zoom-stage__layer .block {
+  padding-top: 0;
+}
+
+/* Entrada lateral sincronizada com o zoom (ZoomPiece.jsx): usada em vez do
+   Reveal normal quando a seção fica presa (sticky) na tela o tempo todo,
+   caso em que o IntersectionObserver do Reveal dispararia cedo demais.
+   --reveal-at/--reveal-width/--reveal-dir vêm inline, um jogo por peça
+   (zoomSteps distribui os pontos dentro da janela de entrada da tela) —
+   --lp é a "posição local" de 0 a 1 dentro da janela de cada peça. */
+.zoom-reveal {
+  --lp: clamp(0, calc((var(--zoom-progress, 0) - var(--reveal-at, 0.5)) / var(--reveal-width, 0.111)), 1);
+  opacity: var(--lp);
+  transform: translateX(calc((1 - var(--lp)) * var(--reveal-dir, -1) * 64px));
+}
+
+/* ---------- contato / rodapé (ContactSection.jsx) ---------- */
+
+.contact-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: 40px;
+  margin-bottom: 48px;
+  border-radius: 24px;
+  background: rgba(18, 24, 42, 0.32);
+  border: 1px solid var(--line);
+}
+
+.contact-card__text h2 {
+  margin-bottom: 14px;
+  font-size: 32px;
+  line-height: 1.25;
+  color: var(--green);
+}
+
+.contact-card__text p {
+  max-width: 46ch;
+  margin-bottom: 22px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.btn-solid,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.btn-solid {
+  background: var(--green);
+  color: #05121a;
+}
+
+.btn-solid:hover {
+  opacity: 0.85;
+}
+
+.btn-outline {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  border-color: color-mix(in srgb, var(--green) 55%, transparent);
+}
+
+.contact-card__mail {
+  flex-shrink: 0;
+}
+
+.site-footer {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.3fr;
+  gap: 32px;
+}
+
+.site-footer__brand {
   display: flex;
   align-items: center;
+  gap: 14px;
+}
+
+.site-footer__brand img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+.site-footer__brand strong {
+  display: block;
+  font-size: 20px;
+}
+
+.site-footer__brand span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.site-footer__col h3 {
+  margin-bottom: 16px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.site-footer__col ul {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.site-footer__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.site-footer__newsletter {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.site-footer__newsletter input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.site-footer__newsletter input::placeholder {
+  color: var(--muted);
+}
+
+.site-footer__newsletter button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #05121a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-footer__fine {
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.site-footer__socials {
+  display: flex;
   gap: 10px;
   margin-top: 8px;
 }
 
-.card__track {
-  flex: 1;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-}
-
-.card__track div {
-  height: 100%;
-  background: var(--green);
-}
-
-.card__progress > span {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.rows {
+.site-footer__social {
   display: grid;
-  gap: 8px;
-  list-style: none;
-}
-
-.rows button {
-  display: grid;
-  grid-template-columns: 190px 1fr auto;
-  align-items: center;
-  gap: 18px;
-  width: 100%;
-  padding: 16px 20px;
-  text-align: left;
-  border-radius: 14px;
-  transition: border-color 0.2s, background 0.2s;
-}
-
-.rows button:hover {
-  border-color: rgba(255, 159, 46, 0.5);
-  background: rgba(30, 38, 62, 0.55);
-}
-
-.rows__when {
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #ffb457;
-}
-
-.rows__text strong {
-  font-size: 15px;
-}
-
-.rows__desc {
-  display: block;
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.rows .tag {
-  justify-self: end;
-  align-self: center;
-  background: #ffb457;
-}
-
-.destinos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-}
-
-.destino {
-  display: grid;
-  gap: 4px;
-  padding: 18px;
-  text-align: left;
-  border-radius: 14px;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
-}
-
-.destino:hover {
-  border-color: color-mix(in srgb, var(--glow) 55%, transparent);
-  background: rgba(30, 38, 62, 0.55);
-  transform: translateY(-3px);
-}
-
-.destino__dot {
-  width: 12px;
-  height: 12px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--glow);
-  box-shadow: 0 0 16px var(--glow);
-}
-
-.destino strong {
-  margin-top: 6px;
-  font-size: 15px;
-}
-
-.destino > span:last-child {
-  font-size: 12px;
+  border: 1px solid var(--line);
   color: var(--muted);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.site-footer__social:hover {
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+.site-footer__social--accent {
+  background: var(--green);
+  border-color: var(--green);
+  color: #05121a;
 }
 
 .page__footer {
@@ -910,40 +976,117 @@ canvas {
   color: var(--muted);
 }
 
-.chapter__tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 17px;
-  margin-top: 4px;
+/* Badge de tecnologia ancorado num "canto" do planeta (PlanetIcons.jsx),
+   renderizado via drei/Html — DOM real sobreposto ao WebGL, não geometria.
+   Mesmo vidro escuro do resto da UI (--glass), só que com borda e brilho na
+   cor de cada tecnologia em vez do --glow genérico do capítulo. */
+.planet-tech-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid color-mix(in srgb, var(--tic-color, #fff) 55%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--tic-glow, #fff) 45%, transparent);
+  color: var(--tic-color, #fff);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.chapter__tags span {
-  padding: 12px 28px;
-  border: 1px solid rgba(234, 242, 255, 0.35);
-  border-radius: 999px;
-  font-size: 21px;
-  letter-spacing: 0.04em;
+.planet-tech-icon:hover,
+.planet-tech-icon:focus-visible {
+  transform: scale(1.14);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--tic-glow, #fff) 70%, transparent);
+  outline: none;
+}
+
+/* ---------- modal de tecnologia ---------- */
+
+.tech-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(3, 5, 12, 0.6);
+  backdrop-filter: blur(3px);
+  animation: tech-modal-fade 0.2s ease;
+}
+
+@keyframes tech-modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.tech-modal {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 32px 28px 28px;
+  border-radius: 20px;
+  background: rgb(12, 17, 34);
+  border: 1px solid color-mix(in srgb, var(--tic-color, #fff) 45%, transparent);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--tic-glow, #fff) 25%, transparent), 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: tech-modal-pop 0.25s cubic-bezier(0.16, 0.9, 0.2, 1);
+}
+
+@keyframes tech-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.tech-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tech-modal__close:hover,
+.tech-modal__close:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
   color: var(--ink);
+  outline: none;
 }
 
-/* Nascer do sol: um ponto de luz cresce a partir da quina mais próxima do
-   corpo celeste (--ptt-origin-x) até cobrir a frase. --ptt-reveal aponta pra
-   `--chapter-<id>` — a mesma variável que a página escreve a cada frame de
-   scroll — então o alcance do degradê segue a proximidade real da câmera,
-   sem timer nenhum. */
-.planet-topic-title {
-  background-image: radial-gradient(
-    circle at var(--ptt-origin-x, 50%) 100%,
-    #fff8e6 0%,
-    var(--ptt-color, #ffffff) calc(var(--ptt-reveal, 0) * 14%),
-    var(--ptt-color, #ffffff) calc(var(--ptt-reveal, 0) * 150%),
-    color-mix(in srgb, var(--ptt-color, #ffffff) 10%, transparent)
-      calc(var(--ptt-reveal, 0) * 150% + 30%)
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+.tech-modal__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tic-color, #fff) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tic-color, #fff) 55%, transparent);
+  color: var(--tic-color, #fff);
+}
+
+.tech-modal__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.tech-modal h3 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.tech-modal p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 /* Barras de faixa salarial do capítulo Carreira: mesma linguagem visual das
@@ -995,14 +1138,9 @@ canvas {
 }
 
 @media (max-width: 820px) {
-  .page__body > * {
+  .page__body > *:not(.zoom-stage),
+  .zoom-stage__layer {
     padding: 0 20px;
-  }
-
-  .rows button,
-  .changelog li {
-    grid-template-columns: 1fr;
-    gap: 6px;
   }
 
   .chapter {
@@ -1024,7 +1162,12 @@ canvas {
     justify-self: center;
   }
 
-  .chapter__tags {
-    justify-content: center;
+  .contact-card {
+    flex-direction: column;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }

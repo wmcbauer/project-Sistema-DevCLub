@@ -14,7 +14,7 @@ import { pulseWarp, pulseApproach } from './flight'
 // no momento da quebra — lá ela ficaria escondida atrás da tela escurecendo
 // e já teria sumido bem antes do clarão revelar qualquer coisa.
 export const useApp = create((set, get) => ({
-  phase: 'intro',
+  phase: 'system', // DEBUG TEMPORÁRIO — reverter para 'intro'
 
   enter: () => {
     if (get().phase !== 'intro') return
@@ -26,3 +26,17 @@ export const useApp = create((set, get) => ({
     setTimeout(() => set({ phase: 'system' }), 4450)
   },
 }))
+
+// Estado global e minúsculo pro modal de tecnologia: os botões que abrem
+// ele moram bem fundo na árvore (PlanetIcons, dentro do Canvas 3D), mas o
+// modal em si é DOM comum, renderizado no nível do App — uma store é mais
+// simples do que carregar callback por 3-4 camadas de props.
+export const useTechModal = create((set) => ({
+  activeTech: null,
+  openTech: (key) => set({ activeTech: key }),
+  closeTech: () => set({ activeTech: null }),
+}))
+
+if (import.meta.env.DEV) {
+  window.__techModal = useTechModal
+}

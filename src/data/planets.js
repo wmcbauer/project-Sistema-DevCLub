@@ -66,9 +66,9 @@ export const PLANETS = [
     seed: 11,
   },
   {
-    id: 'agenda',
-    name: 'Agenda',
-    subtitle: 'Gigante das marés do tempo',
+    id: 'tecnologias',
+    name: 'Tecnologias',
+    subtitle: 'Forja das tecnologias',
     radius: 1.35,
     orbit: 17.2,
     flyTheta: 1.15,
@@ -107,6 +107,8 @@ export const PLANETS = [
       { radius: 0.14, distance: 4.6, speed: 0.7, phase: 2.4, wobble: -0.25 },
     ],
     seed: 23,
+    // Badges de tecnologia flutuando nos cantos — ver PlanetIcons.jsx.
+    icons: ['react', 'node', 'js', 'mobile', 'ia'],
   },
   {
     id: 'comunidade',

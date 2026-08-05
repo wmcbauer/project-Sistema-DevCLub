@@ -25,6 +25,13 @@ export const flight = {
   // CameraRig compara com o último valor visto pra saber quando empurrar a
   // câmera pra trás e deixar o lerp de sempre trazê-la de volta devagar.
   approachToken: 0,
+  // Limites (em px de documento) do palco de zoom (ZoomTransition.jsx) —
+  // registrados a cada frame por quem o mede. smoothScroll.js lê isto pra
+  // rolar um pouco mais rápido especificamente dentro dessa faixa: as três
+  // telas (Sobre nós / Nossos tutores / Ainda tem dúvidas) ficam presas por
+  // bastante altura de rolagem, e sem o empurrão extra cada giro do mouse
+  // avançaria pouco lá dentro.
+  zoomZone: null,
 }
 
 // Passo de simulação único. Sem o teto, um frame longo (aba em segundo plano,

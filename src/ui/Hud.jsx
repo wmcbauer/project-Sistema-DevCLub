@@ -12,10 +12,7 @@ export function Hud() {
     <div className="hud">
       <div className="brand">
         <img src="/logo-devclub.png" alt="" />
-        <div>
-          <strong>Sistema DevClub</strong>
-          <span>role para navegar</span>
-        </div>
+        <strong>Sistema DevClub</strong>
       </div>
 
       <div className="scroll-cue">
