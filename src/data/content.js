@@ -65,19 +65,19 @@ export const TUTORS = {
       name: 'Rodolfo Mori',
       role: 'Fundador do DevClub',
       text: 'Criou o DevClub para formar programadores prontos pro mercado, do zero ao nível profissional, com uma metodologia prática e direto ao ponto.',
-      image: '/rodolfo-mori.png',
+      image: '/assets/rodolfo-mori.png',
     },
     {
       name: 'Guilherme Soares',
       role: 'Front-end, Back-end, Mobile e IA',
       text: 'Conduz as formações técnicas com aulas objetivas e projetos reais, sempre atualizados com o que o mercado mais exige.',
-      image: '/guilherme-soares.png',
+      image: '/assets/guilherme-soares.png',
     },
     {
       name: 'Juliana Nunes',
       role: 'Currículo, LinkedIn e posicionamento',
       text: 'Ajuda a se posicionar como dev júnior, revisar currículo e se preparar pra entrevista — transformando aprendizado em contratação.',
-      image: '/juliana-nunes.png',
+      image: '/assets/juliana-nunes.png',
     },
     {
       name: 'Plantão de dúvidas',

@@ -13,7 +13,7 @@ export function Hud() {
     <div className="hud">
       <div className="brand">
         <div className="brand__top">
-          <img src="/logo-devclub.png" alt="" />
+          <img src="/assets/logo-devclub.png" alt="" />
           <strong>Sistema DevClub</strong>
         </div>
         <a className="brand__cta" href={CONTACT.whatsapp} target="_blank" rel="noreferrer">

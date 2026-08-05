@@ -31,7 +31,7 @@ const FACE_TILES = (() => {
           top: `${(row / TILE_N) * 100}%`,
           width: `${100 / TILE_N}%`,
           height: `${100 / TILE_N}%`,
-          backgroundImage: 'url(/logo-devclub.png)',
+          backgroundImage: 'url(/assets/logo-devclub.png)',
           backgroundSize: `${TILE_N * 100}% ${TILE_N * 100}%`,
           backgroundPosition: `${(col / (TILE_N - 1)) * 100}% ${(row / (TILE_N - 1)) * 100}%`,
           '--dx': `${Math.round(ox * 560)}px`,
@@ -64,6 +64,9 @@ export function Intro() {
   const lastTRef = useRef(0)
 
   const [ringSpeed, setRingSpeed] = useState(IDLE_RING_SPEED)
+  // Só troca 2x por gesto (no pointerdown/pointerup), não a cada frame —
+  // usado apenas pra trocar o texto de dica enquanto o gesto está ativo.
+  const [holding, setHolding] = useState(false)
 
   const visible = phase === 'intro' || phase === 'entering'
   const leaving = phase === 'entering'
@@ -129,9 +132,11 @@ export function Intro() {
     e.preventDefault()
     holdingRef.current = true
     holdStartRef.current = performance.now()
+    setHolding(true)
   }
   const endHold = () => {
     holdingRef.current = false
+    setHolding(false)
   }
 
   return (
@@ -188,7 +193,7 @@ export function Intro() {
           <div className="intro__portal" />
         </div>
         <h1 className="intro__title">Bem-vindo ao sistema DevClub</h1>
-        <p className="intro__hint">segure para entrar em órbita</p>
+        <p className="intro__hint">{holding ? 'continue segurando…' : 'segure para entrar em órbita'}</p>
       </div>
       <div className="intro__fade" />
     </div>

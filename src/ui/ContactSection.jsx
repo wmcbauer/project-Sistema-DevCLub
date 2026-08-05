@@ -35,7 +35,7 @@ export function ContactSection({ zoomFrom, zoomSpan }) {
       <div className="site-footer">
         <ZoomPiece side="right" zoomAt={at(1)} zoomWidth={width}>
           <div className="site-footer__brand">
-            <img src="/logo-devclub.png" alt="" />
+            <img src="/assets/logo-devclub.png" alt="" />
             <div>
               <strong>Dev Club</strong>
               <span>Profissional de elite de programação</span>
