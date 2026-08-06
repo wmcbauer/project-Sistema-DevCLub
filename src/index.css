@@ -71,6 +71,10 @@ canvas {
   background: radial-gradient(circle at 50% 45%, #0b1226 0%, #030308 62%);
   cursor: pointer;
   overflow: hidden;
+  /* No toque, sem isso o navegador tenta ler o dedo parado sobre a tela
+     como início de puxar-pra-atualizar ou de rolar — o gesto de segurar
+     pra carregar precisa do toque só pra si. */
+  touch-action: none;
 }
 
 .intro__stage {
@@ -437,6 +441,13 @@ canvas {
   pointer-events: none;
 }
 
+/* Duas frases (Hud.jsx), uma escondida por vez: no toque não existe "rodinha
+   de mouse" pra dar scroll, o gesto é arrastar o dedo — abaixo do mesmo
+   limiar usado no resto do CSS responsivo, troca uma pela outra. */
+.scroll-cue__text--mobile {
+  display: none;
+}
+
 /* Brilho contínuo: varre o texto sem pausas nem plateaus — velocidade
    constante (linear) do início ao fim do ciclo, então nunca "trava" no meio
    do percurso. Repete direto, sem intervalo parado entre uma passada e outra. */
@@ -683,6 +694,16 @@ canvas {
 .reveal--visible {
   opacity: 1;
   transform: translateX(0);
+}
+
+/* Versão "achatada" do palco de zoom, usada no modo compacto (useIsCompact,
+   ZoomTransition.jsx): sem sticky, sem escala, sem altura artificial —
+   cada tela no fluxo normal da página, uma embaixo da outra. Existe porque
+   o palco de verdade (abaixo) prende o conteúdo numa janela de 100vh com
+   overflow:hidden, o que só cabe no desktop; no celular as mesmas 3 telas
+   empilhadas facilmente passam de 1900px de altura. */
+.zoom-stage-flat__item + .zoom-stage-flat__item {
+  margin-top: 48px;
 }
 
 /* ---------- zoom através (ZoomTransition.jsx) ---------- */
@@ -1168,10 +1189,22 @@ canvas {
     padding: 0 20px;
   }
 
+  .chapters {
+    padding: 0 6vw;
+  }
+
+  /* 84vw, não 88vw: .chapters já consome 12vw de padding (6vw de cada lado)
+     antes desse cálculo — vw é relativo à viewport inteira, não ao espaço
+     que sobrou dentro do pai, então 88vw+12vw passava um pouco da tela. */
   .chapter {
-    width: min(480px, 88vw);
+    width: min(480px, 84vw);
     justify-items: center;
     text-align: center;
+  }
+
+  .chapter__kicker {
+    font-size: 15px;
+    letter-spacing: 0.22em;
   }
 
   .chapter h2 {
@@ -1187,12 +1220,143 @@ canvas {
     justify-self: center;
   }
 
+  /* Marca menor e a dica de scroll sai do canto (onde o texto comprido em
+     nowrap vazava pra fora da tela) e desce pro rodapé, centralizada e bem
+     mais discreta — no toque o gesto de rolar já é familiar, não precisa
+     da frase inteira competindo com a marca no topo. */
+  .brand {
+    top: 16px;
+    left: 16px;
+    gap: 8px;
+  }
+
+  .brand__top {
+    gap: 10px;
+    padding: 6px 14px 6px 8px;
+  }
+
+  .brand__top img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand__top strong {
+    font-size: 13px;
+  }
+
+  .brand__cta {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
+  .scroll-cue {
+    top: auto;
+    right: auto;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    white-space: normal;
+    max-width: 70vw;
+    text-align: center;
+  }
+
+  .scroll-cue__chev {
+    font-size: 15px;
+  }
+
+  .scroll-cue__text--desktop {
+    display: none;
+  }
+
+  .scroll-cue__text--mobile {
+    display: inline;
+  }
+
+  .block--about .block__head h2 {
+    font-size: 26px;
+  }
+
+  .about__intro {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .person-card {
+    padding: 22px;
+  }
+
   .contact-card {
     flex-direction: column;
+    padding: 26px;
   }
 
   .site-footer {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .career-bar__track {
+    height: 42px;
+  }
+
+  .career-bar__fill {
+    padding: 0 12px;
+  }
+
+  .career-bar__value {
+    font-size: 14px;
+  }
+}
+
+/* Telefones estreitos (iPhone SE e afins) — mais um degrau abaixo do
+   tablet/celular grande de cima, só pro que ainda aperta em ~360px ou
+   menos: grade de pessoas forçada a 1 coluna (o minmax(300px,1fr) do
+   desktop cabe até aqui, mas não sobra pra 2 colunas mesmo assim — é só
+   uma trava de segurança contra o mínimo de 300px nunca estourar a tela)
+   e o cubo/anéis da abertura reduzidos de tamanho. */
+@media (max-width: 400px) {
+  .people-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro__logo {
+    width: 150px;
+    height: 150px;
+  }
+
+  .intro__title {
+    margin-top: 32px;
+  }
+
+  .intro__hint {
+    margin-top: -32px;
+  }
+
+  /* A barra mais estreita (Júnior, 38%) é a única que não sobra espaço pro
+     valor dentro do preenchimento nessa largura — testado contra o texto
+     real ("R$ 4k – R$ 6k"), que passava do fill mesmo já reduzido no
+     degrau de 820px acima. */
+  .career-bar__fill {
+    padding: 0 8px;
+  }
+
+  .career-bar__value {
+    font-size: 12.5px;
+  }
+}
+
+/* Telas baixas (celular deitado, janelas curtas): a abertura é fixa e sem
+   rolagem (overflow:hidden), então sem isso o cubo giratório podia cortar
+   no título/hint. Escala tudo junto — cubo, anéis e texto — em vez de
+   redimensionar cada peça, porque o cubo 3D depende da proporção entre o
+   tamanho da caixa e o translateZ (fixo em px) das faces: reduzir só a
+   caixa desalinharia as faces entre si. */
+@media (max-height: 700px) {
+  .intro__stage {
+    gap: 60px;
+    transform: scale(0.78);
   }
 }

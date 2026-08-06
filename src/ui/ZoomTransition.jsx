@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { flight } from '../flight'
+import { useIsCompact } from '../useIsCompact'
 
 // Fronteiras de entrada/saída de uma tela dentro do progresso 0–1 do palco
 // inteiro — pura função de (índice, total), sem medir nada: quem monta o
@@ -32,8 +33,17 @@ export function zoomZoneFor(index, total) {
 export function ZoomTransition({ screens }) {
   const stageRef = useRef(null)
   const n = screens.length
+  // No celular o palco preso (sticky, 100vh, overflow:hidden) não serve: as
+  // 3 telas empilham colunas e facilmente passam de 1900px de conteúdo
+  // contra ~800px de viewport — mais da metade ficaria cortada pra sempre,
+  // sem como rolar até lá dentro daquela janela presa. Abaixo do limiar, o
+  // "zoom através" vira rolagem comum: cada tela no fluxo normal, uma
+  // embaixo da outra, sem prender nem escalar nada.
+  const compact = useIsCompact()
 
   useEffect(() => {
+    if (compact) return
+
     let raf = 0
 
     const apply = () => {
@@ -62,7 +72,22 @@ export function ZoomTransition({ screens }) {
       window.removeEventListener('resize', onScroll)
       flight.zoomZone = null
     }
-  }, [])
+  }, [compact])
+
+  if (compact) {
+    // Classe própria (não `zoom-stage`) de propósito: assim ela continua
+    // batendo no seletor `.page__body > *:not(.zoom-stage)` e herda o
+    // max-width/padding padrão do painel em vez de precisar duplicá-los.
+    return (
+      <div className="zoom-stage-flat">
+        {screens.map((screen, i) => (
+          <div key={screen.key ?? i} className="zoom-stage-flat__item">
+            {screen.content}
+          </div>
+        ))}
+      </div>
+    )
+  }
 
   return (
     <div className="zoom-stage" ref={stageRef} style={{ height: `${100 + (n - 1) * 200}vh` }}>

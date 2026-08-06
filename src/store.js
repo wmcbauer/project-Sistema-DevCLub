@@ -39,4 +39,5 @@ export const useTechModal = create((set) => ({
 
 if (import.meta.env.DEV) {
   window.__techModal = useTechModal
+  window.__app = useApp
 }

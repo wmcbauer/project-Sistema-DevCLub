@@ -8,6 +8,7 @@ import { CareerBars } from './CareerBars'
 import { PeopleSection } from './PeopleSection'
 import { ZoomTransition, zoomZoneFor } from './ZoomTransition'
 import { ContactSection } from './ContactSection'
+import { useIsCompact } from '../useIsCompact'
 
 // Largura da janela de cada capítulo, em fração da travessia (0–1). O Sol fica
 // espremido entre a visão geral (t=0) e Aulas (t=1/6): uma janela do mesmo
@@ -113,13 +114,18 @@ function useFlythrough() {
 // só precisam de onde a própria entrada lateral começa (entryStart) e
 // quanto de rolagem ela tem pra distribuir as peças (halfZone), daí o mapa
 // pros nomes que PeopleSection/ContactSection esperam (zoomFrom/zoomSpan).
-function zoomProps(index, total) {
+// No modo compacto (ZoomTransition vira rolagem normal, sem --zoom-progress)
+// devolve vazio de propósito: zoomFrom undefined faz ZoomPiece cair de volta
+// no Reveal comum, que é quem realmente anima a entrada nesse modo.
+function zoomProps(index, total, compact) {
+  if (compact) return {}
   const { entryStart, halfZone } = zoomZoneFor(index, total)
   return { zoomFrom: entryStart, zoomSpan: halfZone }
 }
 
 export function Page() {
   const { heroRef, scrollToChapter } = useFlythrough()
+  const compact = useIsCompact()
 
   useEffect(() => {
     if (!import.meta.env.DEV) return
@@ -171,13 +177,13 @@ export function Page() {
                   hint="quem te acompanha na jornada"
                   intro={TUTORS.intro}
                   people={TUTORS.people}
-                  {...zoomProps(1, 3)}
+                  {...zoomProps(1, 3, compact)}
                 />
               ),
             },
             {
               key: 'contato',
-              content: <ContactSection {...zoomProps(2, 3)} />,
+              content: <ContactSection {...zoomProps(2, 3, compact)} />,
             },
           ]}
         />

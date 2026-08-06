@@ -22,7 +22,12 @@ export function Hud() {
       </div>
 
       <div className="scroll-cue">
-        <span className="scroll-cue__text">utilize o scroll para interagir e conhecer o sistema</span>
+        {/* Duas frases, uma escondida por vez via CSS (index.css) — no toque
+            não existe "scroll" no sentido de rodinha de mouse, o gesto é
+            arrastar o dedo pra baixo, então o texto muda junto com o
+            breakpoint em vez de descrever uma ação que não existe ali. */}
+        <span className="scroll-cue__text scroll-cue__text--desktop">utilize o scroll para interagir e conhecer o sistema</span>
+        <span className="scroll-cue__text scroll-cue__text--mobile">arraste para baixo para interagir com o sistema</span>
         <span className="scroll-cue__chev" aria-hidden="true">
           ⌄
         </span>
